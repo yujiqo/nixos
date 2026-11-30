@@ -11,7 +11,7 @@
     nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
-    yurice.url = "github:yujiqo/yurice";
+    yurice.url = "github:yujiqo/yurice/dev";
     yurice.inputs.nixpkgs.follows = "nixpkgs";
   };
 

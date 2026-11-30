@@ -90,15 +90,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795154559,
-        "narHash": "sha256-im1YMoPUBBDeUh2+mzVZyonh38q3PrytHq5ufwf3vVM=",
+        "lastModified": 1796061203,
+        "narHash": "sha256-hqwca+0b4HGhXUtO2Vc8AGHMNFGDzc+ZXgpO7vQKR8E=",
         "owner": "yujiqo",
         "repo": "yurice",
-        "rev": "aa408da928f550e64781d80bd268e2fa19ec5f65",
+        "rev": "8945a7e575b7db7873f48f1db5711d9355680b2b",
         "type": "github"
       },
       "original": {
         "owner": "yujiqo",
+        "ref": "dev",
         "repo": "yurice",
         "type": "github"
       }
