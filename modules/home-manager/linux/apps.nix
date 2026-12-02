@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   home.packages = with pkgs; [
     unstable.ytmdesktop # youtube music client
+    vscodium # open source vs code
     kitty # terminal emulator
     firefox # main web browser
     google-chrome # whenever i need chromium based stuff
