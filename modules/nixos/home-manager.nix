@@ -5,5 +5,6 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = {inherit inputs;};
+    users.yujiqo.imports = [../home-manager ../home-manager/linux];
   };
 }

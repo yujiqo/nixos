@@ -1,4 +1,4 @@
-{...}: {
+{inputs, ...}: {
   nix = {
     settings = {
       experimental-features = "nix-command flakes";
@@ -11,6 +11,11 @@
       interval = [{Weekday = 7;}];
       options = "--delete-older-than 7d";
     };
+  };
+
+  nixpkgs = {
+    overlays = [inputs.self.overlays.unstable-packages];
+    config.allowUnfree = true;
   };
 
   time.timeZone = "Asia/Almaty";

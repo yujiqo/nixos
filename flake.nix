@@ -28,41 +28,22 @@
     nixpkgs,
     nix-darwin,
     ...
-  } @ inputs: {
+  } @ inputs: let
+    specialArgs = {inherit inputs;};
+  in {
     formatter = nixpkgs.lib.genAttrs ["x86_64-linux" "aarch64-darwin"] (system: nixpkgs.legacyPackages.${system}.alejandra);
 
     overlays = import ./overlays {inherit inputs;};
-    nixosModules = import ./modules/nixos;
-    darwinModules = import ./modules/darwin;
-    homeModules = {
-      common = import ./modules/home-manager/common;
-      linux = import ./modules/home-manager/linux;
-      darwin = import ./modules/home-manager/darwin;
-    };
 
-    nixosConfigurations = {
-      thinkpad = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
-        modules = [
-          ./hosts/thinkpad/nixos/configuration.nix
-        ];
-      };
+    nixosConfigurations = nixpkgs.lib.genAttrs ["thinkpad" "tuf"] (host:
+      nixpkgs.lib.nixosSystem {
+        inherit specialArgs;
+        modules = [./hosts/${host}];
+      });
 
-      tuf = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
-        modules = [
-          ./hosts/tuf/nixos/configuration.nix
-        ];
-      };
-    };
-
-    darwinConfigurations = {
-      macbook = nix-darwin.lib.darwinSystem {
-        specialArgs = {inherit inputs;};
-        modules = [
-          ./hosts/macbook/darwin/configuration.nix
-        ];
-      };
+    darwinConfigurations.macbook = nix-darwin.lib.darwinSystem {
+      inherit specialArgs;
+      modules = [./hosts/macbook];
     };
   };
 }

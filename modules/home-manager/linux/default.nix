@@ -1,7 +1,10 @@
 {
-  apps = ./apps.nix;
-  pwa = ./pwa.nix;
-  symlinks = ./symlinks.nix;
-  fonts = ./fonts.nix;
-  automount = ./automount.nix;
+  imports = [
+    ./apps.nix
+    ./automount.nix
+    ./desktop.nix
+    ./fonts.nix
+    ./pwa.nix
+    ./symlinks.nix
+  ];
 }

@@ -1,7 +1,10 @@
 {
-  core = ./core.nix;
-  users = ./users.nix;
-  gui = ./gui.nix;
-  network = ./network.nix;
-  homebrew = ./homebrew.nix;
+  imports = [
+    ./core.nix
+    ./gui.nix
+    ./homebrew.nix
+    ./home-manager.nix
+    ./network.nix
+    ./users.nix
+  ];
 }

@@ -1,5 +1,7 @@
 {
-  cli = ./cli.nix;
-  symlinks = ./symlinks.nix;
-  theme = ./theme.nix;
+  imports = [
+    ./cli.nix
+    ./symlinks.nix
+    ./theme.nix
+  ];
 }

@@ -1,16 +1,15 @@
-{
-  inputs,
-  lib,
-  pkgs,
-  ...
-}: {
-  imports =
-    [./hardware-configuration.nix]
-    ++ lib.attrValues inputs.self.nixosModules;
+{pkgs, ...}: {
+  imports = [
+    ./hardware-configuration.nix
+    ../../modules/nixos
+  ];
 
   networking.hostName = "thinkpad";
 
-  home-manager.users.yujiqo = import ../home-manager/home.nix;
+  home-manager.users.yujiqo.home.packages = with pkgs; [
+    libreoffice # opensorce office
+    gimp
+  ];
 
   programs.yurice.greeter.niriExtraConfig = ''
     output "eDP-1" {

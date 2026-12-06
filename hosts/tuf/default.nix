@@ -1,17 +1,14 @@
 {
   config,
-  inputs,
-  lib,
   pkgs,
   ...
 }: {
-  imports =
-    [./hardware-configuration.nix]
-    ++ lib.attrValues inputs.self.nixosModules;
+  imports = [
+    ./hardware-configuration.nix
+    ../../modules/nixos
+  ];
 
   networking.hostName = "tuf";
-
-  home-manager.users.yujiqo = import ../home-manager/home.nix;
 
   programs.yurice.greeter.niriExtraConfig = ''
     output "eDP-1" {
