@@ -29,11 +29,12 @@
     nix-darwin,
     ...
   } @ inputs: let
-    specialArgs = {inherit inputs;};
+    specialArgs = {
+      inherit inputs;
+      user = "yujiqo";
+    };
   in {
     formatter = nixpkgs.lib.genAttrs ["x86_64-linux" "aarch64-darwin"] (system: nixpkgs.legacyPackages.${system}.alejandra);
-
-    overlays = import ./overlays {inherit inputs;};
 
     nixosConfigurations = nixpkgs.lib.genAttrs ["thinkpad" "tuf"] (host:
       nixpkgs.lib.nixosSystem {

@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  dotfile,
+  ...
+}: {
   home.packages = with pkgs; [
     # programming languages
     rustup # rust tools manager
@@ -8,4 +12,6 @@
     postgresql # sql db
     dotnet-sdk # c# tools
   ];
+
+  xdg.configFile."git" = dotfile "git" // {recursive = true;};
 }

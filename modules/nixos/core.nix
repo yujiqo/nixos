@@ -1,15 +1,5 @@
-{
-  inputs,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   nix = {
-    settings = {
-      experimental-features = "nix-command flakes";
-      auto-optimise-store = true;
-      flake-registry = "";
-    };
-
     gc = {
       automatic = true;
       dates = "weekly";
@@ -17,11 +7,6 @@
     };
 
     channel.enable = false;
-  };
-
-  nixpkgs = {
-    overlays = [inputs.self.overlays.unstable-packages];
-    config.allowUnfree = true;
   };
 
   programs.nix-ld.enable = true;

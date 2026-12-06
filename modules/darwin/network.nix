@@ -1,6 +1,4 @@
-{...}: {
-  networking.hostName = "macbook";
-
+{
   services.tailscale.enable = true;
 
   services.openssh = {

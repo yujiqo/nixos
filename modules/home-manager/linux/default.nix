@@ -5,6 +5,5 @@
     ./desktop.nix
     ./fonts.nix
     ./pwa.nix
-    ./symlinks.nix
   ];
 }

@@ -1,7 +1,5 @@
-{...}: {
-  system.primaryUser = "yujiqo";
+{user, ...}: {
+  system.primaryUser = user;
 
-  users.users.yujiqo = {
-    home = "/Users/yujiqo";
-  };
+  users.users.${user}.home = "/Users/${user}";
 }

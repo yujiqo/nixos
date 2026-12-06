@@ -1,7 +1,7 @@
 {
   imports = [
+    ./apps.nix
     ./cli.nix
-    ./symlinks.nix
     ./theme.nix
   ];
 }

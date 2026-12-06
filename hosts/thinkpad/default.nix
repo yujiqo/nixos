@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  user,
+  ...
+}: {
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos
@@ -6,7 +10,7 @@
 
   networking.hostName = "thinkpad";
 
-  home-manager.users.yujiqo.home.packages = with pkgs; [
+  home-manager.users.${user}.home.packages = with pkgs; [
     libreoffice # opensorce office
     gimp
   ];

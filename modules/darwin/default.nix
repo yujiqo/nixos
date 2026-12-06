@@ -1,9 +1,9 @@
 {
   imports = [
+    ../shared/nix.nix
     ./core.nix
-    ./gui.nix
-    ./homebrew.nix
     ./home-manager.nix
+    ./homebrew.nix
     ./network.nix
     ./users.nix
   ];
