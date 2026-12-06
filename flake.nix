@@ -13,6 +13,15 @@
 
     yurice.url = "github:yujiqo/yurice/dev";
     yurice.inputs.nixpkgs.follows = "nixpkgs";
+
+    skills-cursor = {
+      url = "github:cursor/plugins";
+      flake = false;
+    };
+    skills-mattpocock = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
   };
 
   outputs = {
