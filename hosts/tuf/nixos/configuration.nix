@@ -2,6 +2,7 @@
   config,
   inputs,
   lib,
+  pkgs,
   ...
 }: {
   imports =
@@ -17,6 +18,12 @@
       scale 1
     }
   '';
+
+  # intel igpu video acceleration & quicksync encoding
+  hardware.graphics.extraPackages = with pkgs; [
+    intel-media-driver
+    vpl-gpu-rt
+  ];
 
   # nvidia dgpu, rendered via prime offload from the intel igpu
   services.xserver.videoDrivers = ["nvidia"];
