@@ -22,6 +22,4 @@ in {
     terminal.enable = true;
     configDir = "${repo}/yurice/config";
   };
-
-  programs.home-manager.enable = true;
 }
