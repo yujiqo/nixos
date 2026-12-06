@@ -1,29 +1,8 @@
-{config, ...}: {
+{
   hardware = {
-    cpu.intel.updateMicrocode = true;
-
     graphics = {
       enable = true;
       enable32Bit = true;
-    };
-
-    nvidia = {
-      open = true;
-      package = config.boot.kernelPackages.nvidiaPackages.stable;
-
-      modesetting.enable = true;
-
-      prime = {
-        offload.enable = true;
-
-        intelBusId = "PCI:0:2:0";
-        nvidiaBusId = "PCI:1:0:0";
-      };
-
-      powerManagement = {
-        enable = false;
-        finegrained = false;
-      };
     };
 
     bluetooth = {
@@ -57,14 +36,10 @@
       };
     };
 
-    xserver = {
-      videoDrivers = ["nvidia"];
-
-      xkb = {
-        layout = "us,ru";
-        variant = "";
-        options = "caps:swapescape,grp:rctrl_toggle";
-      };
+    xserver.xkb = {
+      layout = "us,ru";
+      variant = "";
+      options = "caps:swapescape,grp:rctrl_toggle";
     };
 
     thermald.enable = true;

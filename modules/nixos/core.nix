@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   nix = {
     settings = {
       experimental-features = "nix-command flakes";
@@ -15,6 +19,11 @@
     channel.enable = false;
   };
 
+  nixpkgs = {
+    overlays = [inputs.self.overlays.unstable-packages];
+    config.allowUnfree = true;
+  };
+
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     stdenv.cc.cc.lib
@@ -24,6 +33,8 @@
     libxkbcommon
     libglvnd
   ];
+
+  environment.systemPackages = [pkgs.busybox];
 
   environment.variables.SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
 

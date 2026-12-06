@@ -1,52 +1,41 @@
 {
+  config,
   inputs,
   lib,
-  pkgs,
   ...
 }: {
   imports =
-    [
-      ./hardware-configuration.nix
-
-      ./modules/hardware.nix
-      ./modules/users.nix
-      ./modules/network.nix
-
-      inputs.home-manager.nixosModules.home-manager
-      inputs.yurice.nixosModules.default
-    ]
+    [./hardware-configuration.nix]
     ++ lib.attrValues inputs.self.nixosModules;
 
-  programs.yurice = {
-    enable = true;
-    greeter.enable = true;
-    greeter.niriExtraConfig = ''
-      output "eDP-1" {
-        scale 1
-      }
-    '';
-  };
+  networking.hostName = "tuf";
 
-  nixpkgs = {
-    overlays = [
-      inputs.self.overlays.unstable-packages
-    ];
+  home-manager.users.yujiqo = import ../home-manager/home.nix;
 
-    config = {
-      allowUnfree = true;
+  programs.yurice.greeter.niriExtraConfig = ''
+    output "eDP-1" {
+      scale 1
+    }
+  '';
+
+  # nvidia dgpu, rendered via prime offload from the intel igpu
+  services.xserver.videoDrivers = ["nvidia"];
+  hardware.nvidia = {
+    open = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+
+    modesetting.enable = true;
+
+    prime = {
+      offload.enable = true;
+
+      intelBusId = "PCI:0:2:0";
+      nvidiaBusId = "PCI:1:0:0";
+    };
+
+    powerManagement = {
+      enable = false;
+      finegrained = false;
     };
   };
-
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    extraSpecialArgs = {inherit inputs;};
-    users = {
-      yujiqo = import ../home-manager/home.nix;
-    };
-  };
-
-  environment.systemPackages = with pkgs; [
-    busybox
-  ];
 }

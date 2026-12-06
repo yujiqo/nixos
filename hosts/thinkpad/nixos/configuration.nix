@@ -5,49 +5,36 @@
   ...
 }: {
   imports =
-    [
-      ./hardware-configuration.nix
-
-      ./modules/hardware.nix
-      ./modules/users.nix
-      ./modules/network.nix
-
-      inputs.home-manager.nixosModules.home-manager
-      inputs.yurice.nixosModules.default
-    ]
+    [./hardware-configuration.nix]
     ++ lib.attrValues inputs.self.nixosModules;
 
-  programs.yurice = {
-    enable = true;
-    greeter.enable = true;
-    greeter.quickshellPackage = pkgs.unstable.quickshell;
-    greeter.niriExtraConfig = ''
-      output "eDP-1" {
-        scale 1
-      }
-    '';
-  };
+  networking.hostName = "thinkpad";
 
-  nixpkgs = {
-    overlays = [
-      inputs.self.overlays.unstable-packages
-    ];
+  home-manager.users.yujiqo = import ../home-manager/home.nix;
 
-    config = {
-      allowUnfree = true;
-    };
-  };
+  programs.yurice.greeter.niriExtraConfig = ''
+    output "eDP-1" {
+      scale 1
+    }
+  '';
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    extraSpecialArgs = {inherit inputs;};
-    users = {
-      yujiqo = import ../home-manager/home.nix;
-    };
-  };
-
-  environment.systemPackages = with pkgs; [
-    busybox
+  # intel iris xe
+  hardware.graphics.extraPackages = with pkgs; [
+    intel-media-driver
+    vpl-gpu-rt
   ];
+  services.xserver.videoDrivers = ["modesetting"];
+
+  hardware.bluetooth.settings.General.Experimental = true;
+
+  # upower battery charge limit (start, stop)
+  services.udev.extraRules = ''
+    SUBSYSTEM=="power_supply", KERNEL=="BAT0", ENV{CHARGE_LIMIT}="85,90"
+  '';
+
+  programs.throne = {
+    enable = true;
+    tunMode.enable = true;
+  };
+  networking.firewall.checkReversePath = "loose";
 }

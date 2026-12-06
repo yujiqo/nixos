@@ -1,7 +1,5 @@
 {config, ...}: {
   networking = {
-    hostName = "thinkpad";
-
     nftables.enable = true;
     networkmanager = {
       enable = true;
@@ -11,7 +9,6 @@
     firewall = {
       enable = true;
 
-      checkReversePath = "loose";
       trustedInterfaces = [config.services.tailscale.interfaceName];
       allowedUDPPorts = [config.services.tailscale.port];
     };
@@ -34,16 +31,9 @@
     };
   };
 
-  services.tailscale = {
-    enable = true;
-  };
+  services.tailscale.enable = true;
 
   systemd.services.tailscaled.serviceConfig.Environment = ["TS_DEBUG_FIREWALL_MODE=nftables"];
   systemd.network.wait-online.enable = false;
   boot.initrd.systemd.network.wait-online.enable = false;
-
-  programs.throne = {
-    enable = true;
-    tunMode.enable = true;
-  };
 }
