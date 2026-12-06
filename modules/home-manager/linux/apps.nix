@@ -6,6 +6,7 @@
     firefox # main web browser
     google-chrome # whenever i need chromium based stuff
     telegram-desktop # messanger
+    discord # chatting app from my little pony
     obs-studio # screen recordings and streaming app
     steam # games
     modrinth-app # minecraft modding launcher
