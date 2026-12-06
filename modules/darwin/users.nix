@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{...}: {
   system.primaryUser = "yujiqo";
 
   users.users.yujiqo = {

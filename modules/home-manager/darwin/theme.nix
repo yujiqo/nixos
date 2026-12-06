@@ -23,7 +23,7 @@
       esac
 
       mkdir -p "$state_dir"
-      if [ "''${1:-}" != "--force" ] && [ "$(cat "$state_file" 2>/dev/null || true)" = "$wall" ]; then
+      if [ "''${1:-}" != "--force" ] && [ "$(cat "$state_file" 2>/dev/null)" = "$wall" ]; then
         exit 0
       fi
 
