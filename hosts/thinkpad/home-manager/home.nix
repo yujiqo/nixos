@@ -11,19 +11,7 @@
     ++ lib.attrValues inputs.self.homeModules.linux
     ++ [inputs.yurice.homeModules.default];
 
-  nixpkgs = {
-    overlays = [
-      inputs.self.overlays.unstable-packages
-    ];
-
-    config = {
-      allowUnfree = true;
-    };
-  };
-
   home = {
-    username = "yujiqo";
-    homeDirectory = "/home/yujiqo";
     stateVersion = "26.05";
   };
 

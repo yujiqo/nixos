@@ -39,6 +39,8 @@
   };
 
   home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
     extraSpecialArgs = {inherit inputs;};
     users = {
       yujiqo = import ../home-manager/home.nix;
