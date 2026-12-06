@@ -25,28 +25,11 @@
   };
 
   outputs = {
-    self,
     nixpkgs,
-    home-manager,
     nix-darwin,
     ...
-  } @ inputs: let
-    systems = [
-      "aarch64-linux"
-      "i686-linux"
-      "x86_64-linux"
-      "aarch64-darwin"
-      "x86_64-darwin"
-    ];
-
-    forAllSystems = nixpkgs.lib.genAttrs systems;
-  in {
-    packages = forAllSystems (system:
-      import ./pkgs {
-        pkgs = nixpkgs.legacyPackages.${system};
-        inherit system;
-      });
-    formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
+  } @ inputs: {
+    formatter = nixpkgs.lib.genAttrs ["x86_64-linux" "aarch64-darwin"] (system: nixpkgs.legacyPackages.${system}.alejandra);
 
     overlays = import ./overlays {inherit inputs;};
     nixosModules = import ./modules/nixos;
