@@ -10,6 +10,7 @@
     networkmanager = {
       enable = true;
       dns = "systemd-resolved";
+      settings.connectivity.enabled = false;
     };
 
     firewall = {
