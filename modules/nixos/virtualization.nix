@@ -1,5 +1,5 @@
 {user, ...}: {
-  users.users.${user}.extraGroups = ["libvirtd"];
+  users.users.${user}.extraGroups = ["libvirtd" "docker"];
 
   virtualisation.docker.enable = true;
   virtualisation.libvirtd.enable = true;
