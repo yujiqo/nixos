@@ -6,7 +6,7 @@
 
   services.xserver.xkb = {
     layout = "us,ru";
-    options = "caps:swapescape,grp:rctrl_toggle";
+    options = "caps:swapescape,grp:win_space_toggle";
   };
   console.useXkbConfig = true;
 }
