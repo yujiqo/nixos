@@ -5,10 +5,5 @@
 }: {
   imports = [inputs.home-manager.nixosModules.home-manager];
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    extraSpecialArgs = {inherit inputs;};
-    users.${user}.imports = [../home-manager ../home-manager/linux];
-  };
+  home-manager.users.${user}.imports = [../home-manager/linux];
 }

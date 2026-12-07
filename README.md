@@ -55,9 +55,9 @@ shared across hosts
 │   ├── tuf/                      # same shape as thinkpad
 │   └── macbook/                  # default.nix (hostname + platform)
 ├── modules/
-│   ├── shared/                   # nix settings, unfree, `pkgs.unstable` overlay (nixos + darwin)
-│   ├── nixos/                    # system modules for every NixOS host, incl. home-manager wiring
-│   ├── darwin/                   # system modules for the mac, incl. home-manager wiring
+│   ├── shared/                   # nixos + darwin: nix settings + gc, `pkgs.unstable` overlay, home-manager wiring, ssh + tailscale
+│   ├── nixos/                    # system modules for every NixOS host (intel igpu, eDP-1 greeter scale, ...)
+│   ├── darwin/                   # system modules for the mac
 │   └── home-manager/
 │       ├── default.nix           # home root for every host: stateVersion, yurice, `dotfile` helper
 │       ├── common/               # every host
@@ -77,7 +77,7 @@ shared across hosts
 > the yurice home module installs the packages and links the configs. `programs.yurice.configDir` points it at
 > the local checkout, so the links go through `mkOutOfStoreSymlink` and you can edit the rice live without a rebuild.
 > dotfiles are linked the same way with the `dotfile` helper (`dotfile "git"` → `dotfiles/config/git`), each one
-> in the module that owns the program. `linux/desktop.nix` also links `~/.config/yurice/custom` → `yurice/config/custom/`
+> in the module that owns the program. with a live `configDir`, yurice also links `~/.config/yurice/custom` → `yurice/config/custom/`
 > (gitignored in yurice, personal overrides like the `nixos-switch` fish abbrs live there).
 
 ### how the rice is wired
@@ -88,9 +88,8 @@ programs.yurice = {
   enable = true;                    # niri, portals, fonts, pipewire, bluetooth, networkmanager, ...
   greeter.enable = true;            # quickshell greeter on greetd
   greeter.quickshellPackage = pkgs.unstable.quickshell;
+  greeter.niriExtraConfig = ''...'';     # output scaling for the greeter (eDP-1 on every host)
 };
-# hosts/<linux host>/default.nix
-programs.yurice.greeter.niriExtraConfig = ''...''; # output scaling for the greeter
 
 # modules/home-manager/default.nix (every host)
 programs.yurice = {
@@ -99,6 +98,8 @@ programs.yurice = {
 };
 # modules/home-manager/linux/desktop.nix
 programs.yurice.desktop.enable = true;
+# modules/home-manager/darwin/config.nix
+programs.yurice.wallpaperSync.enable = true; # matugen palette follows the mac wallpaper
 ```
 
 home-manager runs as a nixos/nix-darwin module, so the system switch applies the home config too.
@@ -178,7 +179,8 @@ once it works, push yurice and run `nix flake update yurice` so the lock points 
 2. regenerate the hardware config on the machine:
    `nixos-generate-config --show-hardware-config > hosts/<name>/hardware-configuration.nix`
 3. in `hosts/<name>/default.nix` set `networking.hostName` and keep only what's unique to that machine
-   (gpu, displays, host-only packages). everything shared already comes from `modules/nixos`
+   (gpu, displays, host-only packages). everything shared already comes from `modules/nixos`.
+   it assumes an intel igpu and a built-in panel on `eDP-1`, so override those in the host if yours differ
 4. add `"<name>"` to the host list in `flake.nix`:
 
    ```nix

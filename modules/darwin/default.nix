@@ -1,6 +1,6 @@
 {
   imports = [
-    ../shared/nix.nix
+    ../shared
     ./core.nix
     ./home-manager.nix
     ./homebrew.nix

@@ -1,11 +1,6 @@
 {
-  services.tailscale.enable = true;
-
-  services.openssh = {
-    enable = true;
-    extraConfig = ''
-      PermitRootLogin no
-      PasswordAuthentication no
-    '';
-  };
+  services.openssh.extraConfig = ''
+    PermitRootLogin no
+    PasswordAuthentication no
+  '';
 }

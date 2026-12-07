@@ -1,9 +1,5 @@
 {
-  nix.gc = {
-    automatic = true;
-    interval = [{Weekday = 7;}];
-    options = "--delete-older-than 7d";
-  };
+  nix.gc.interval = [{Weekday = 7;}];
 
   programs.fish.enable = true;
 

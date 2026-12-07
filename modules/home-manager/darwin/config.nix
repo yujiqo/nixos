@@ -13,6 +13,9 @@
   # --- karabiner (homebrew cask) ---
   xdg.configFile."karabiner/karabiner.json" = dotfile "karabiner/karabiner.json";
 
+  # --- theme: regenerate the matugen palette when the wallpaper changes ---
+  programs.yurice.wallpaperSync.enable = true;
+
   # --- man ---
   programs.man.generateCaches = false;
 }

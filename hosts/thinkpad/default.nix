@@ -15,17 +15,7 @@
     gimp
   ];
 
-  programs.yurice.greeter.niriExtraConfig = ''
-    output "eDP-1" {
-      scale 1
-    }
-  '';
-
   # intel iris xe
-  hardware.graphics.extraPackages = with pkgs; [
-    intel-media-driver
-    vpl-gpu-rt
-  ];
   services.xserver.videoDrivers = ["modesetting"];
 
   hardware.bluetooth.settings.General.Experimental = true;

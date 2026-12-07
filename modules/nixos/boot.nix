@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{
   systemd.settings.Manager.RebootWatchdogSec = "0";
 
   boot = {
@@ -28,7 +28,5 @@
       efi.canTouchEfiVariables = true;
       timeout = 5;
     };
-
-    kernelPackages = pkgs.linuxPackages;
   };
 }

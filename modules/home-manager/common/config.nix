@@ -15,10 +15,10 @@
     lib.mapAttrs' (name: src: lib.nameValuePair "${dir}/${name}" {source = src;}) skills;
 in {
   # --- git ---
-  xdg.configFile."git" = dotfile "git" // {recursive = true;};
+  xdg.configFile."git" = dotfile "git";
 
   # --- ai agents (claude-code, codex, opencode) ---
-  xdg.configFile."opencode" = dotfile "opencode" // {recursive = true;};
+  xdg.configFile."opencode" = dotfile "opencode";
 
   home.file =
     {

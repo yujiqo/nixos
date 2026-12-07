@@ -5,6 +5,12 @@
     flake-registry = "";
   };
 
+  # the schedule option differs per platform: `dates` on nixos, `interval` on darwin
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 7d";
+  };
+
   nixpkgs = {
     overlays = [
       (final: _prev: {

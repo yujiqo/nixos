@@ -1,6 +1,6 @@
 {
   imports = [
-    ../shared/nix.nix
+    ../shared
     ./boot.nix
     ./core.nix
     ./desktop.nix
