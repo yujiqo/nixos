@@ -41,6 +41,5 @@
     caladea # cambria replacement
   ];
 
-  # let fontconfig pick up the fonts installed above
   fonts.fontconfig.enable = true;
 }
