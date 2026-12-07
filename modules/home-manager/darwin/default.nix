@@ -1,7 +1,7 @@
 {
   imports = [
-    ./apps.nix
-    ./cli.nix
+    ./config.nix
+    ./packages.nix
     ./theme.nix
   ];
 }

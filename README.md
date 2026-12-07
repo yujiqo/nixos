@@ -37,7 +37,7 @@ shared across hosts
 - shell: fish + starship, kitty, tmux, neovim. also from yurice (the mac gets this part only)
 - network: tailscale, ssh with keys only, nftables firewall
 - nix: flakes, weekly gc of anything older than 7 days
-- ai agents: claude-code, codex, opencode, with their configs and skills in one module (`common/ai.nix`)
+- ai agents: claude-code, codex, opencode, with their configs and skills (`common/config.nix`)
 - locale: `en_US.UTF-8`, `us,ru` layout with caps ↔ escape and right ctrl to switch.
   time zone is managed by yurice on linux, `Asia/Almaty` on the mac
 
@@ -105,7 +105,7 @@ home-manager runs as a nixos/nix-darwin module, so the system switch applies the
 there is no separate `home-manager switch`.
 
 the system-level services (pipewire, upower, bluetooth, ...) are `mkDefault`, so a host can override them.
-neovim language servers are not part of the rice, they're in `modules/home-manager/common/neovim.nix`.
+neovim language servers are not part of the rice, they're in `modules/home-manager/common/packages.nix`.
 
 <details>
 <summary><b>useful abbrs for the custom fish config</b></summary>
@@ -202,6 +202,8 @@ once it works, push yurice and run `nix flake update yurice` so the lock points 
 - the user name is set once (`specialArgs.user` in `flake.nix`), never hardcoded in modules.
 - program configs stay in their own formats in yurice/dotfiles, even when home-manager has options for them. nix only installs packages and creates symlinks (`dotfile "<path>"`).
 - stable is the default. anything newer is pulled explicitly with `pkgs.unstable.*` (claude-code, codex, opencode, quickshell, firefoxpwa, ytmdesktop, tetro-tui).
+- every home-manager folder (`common`, `linux`, `darwin`) installs packages from one `packages.nix`, grouped by `# --- category ---` comments.
+  `config.nix` holds how those programs are configured. self-contained features (theme, pwa, desktop, automount) keep their own file.
 - each entry in a package list gets a short trailing `# why it's here`.
 - `hardware-configuration.nix` is machine-generated, so don't edit it by hand.
 - format before committing. `nix fmt .` (alejandra).

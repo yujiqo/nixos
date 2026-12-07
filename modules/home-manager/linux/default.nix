@@ -1,9 +1,8 @@
 {
   imports = [
-    ./apps.nix
     ./automount.nix
     ./desktop.nix
-    ./fonts.nix
+    ./packages.nix
     ./pwa.nix
   ];
 }

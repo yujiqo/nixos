@@ -1,0 +1,46 @@
+{pkgs, ...}: {
+  home.packages = with pkgs; [
+    # --- browsers ---
+    firefox # main web browser
+    google-chrome # whenever i need chromium based stuff
+
+    # --- chat ---
+    telegram-desktop # messanger
+    discord # chatting app from my little pony
+    whatsapp-electron # the worst chatting app
+
+    # --- media ---
+    unstable.ytmdesktop # youtube music client
+    obs-studio # screen recordings and streaming app
+    qview # minimalist image viewer
+    celluloid # minimalist video viewer
+
+    # --- tools ---
+    vscodium # open source vs code
+    kitty # terminal emulator
+    bitwarden-desktop # cross-platform password manager
+    localsend # crossplatform air drop
+
+    # --- games ---
+    steam # games
+    modrinth-app # minecraft modding launcher
+
+    # --- fonts: script coverage (latin/cyrillic/greek, cjk, emoji) ---
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-cjk-serif
+    noto-fonts-color-emoji
+
+    # --- fonts: microsoft ---
+    corefonts # times new roman, arial, courier new, georgia, verdana, trebuchet, comic sans, impact, webdings
+    vista-fonts # calibri, cambria, candara, consolas, constantia, corbel (office 2007-2019 defaults)
+
+    # --- fonts: metric-compatible fallbacks ---
+    liberation_ttf
+    carlito # calibri replacement
+    caladea # cambria replacement
+  ];
+
+  # let fontconfig pick up the fonts installed above
+  fonts.fontconfig.enable = true;
+}
