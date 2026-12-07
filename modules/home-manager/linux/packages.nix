@@ -1,7 +1,6 @@
 {pkgs, ...}: {
   home.packages = with pkgs; [
     # --- browsers ---
-    firefox # main web browser
     google-chrome # whenever i need chromium based stuff
 
     # --- chat ---
