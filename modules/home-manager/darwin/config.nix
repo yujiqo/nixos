@@ -17,5 +17,6 @@
   programs.yurice.wallpaperSync.enable = true;
 
   # --- man ---
+  # fish turns this on by default, and mandb slows down every switch
   programs.man.generateCaches = false;
 }

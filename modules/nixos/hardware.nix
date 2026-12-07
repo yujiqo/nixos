@@ -42,17 +42,10 @@
       };
     };
 
-    xserver.xkb = {
-      layout = "us,ru";
-      options = "caps:swapescape,grp:rctrl_toggle";
-    };
-
     thermald.enable = true;
     upower.enable = true;
     power-profiles-daemon.enable = true;
   };
-
-  console.useXkbConfig = true;
 
   powerManagement.enable = true;
 }

@@ -1,4 +1,10 @@
-{config, ...}: {
+{
+  config,
+  user,
+  ...
+}: {
+  users.users.${user}.extraGroups = ["networkmanager"];
+
   networking = {
     nftables.enable = true;
     networkmanager = {
@@ -10,7 +16,6 @@
       enable = true;
 
       trustedInterfaces = [config.services.tailscale.interfaceName];
-      allowedUDPPorts = [config.services.tailscale.port];
     };
   };
 
@@ -27,6 +32,8 @@
     PasswordAuthentication = false;
   };
 
+  services.tailscale.openFirewall = true;
+  # nftables is on, tailscale would pick iptables otherwise
   systemd.services.tailscaled.serviceConfig.Environment = ["TS_DEBUG_FIREWALL_MODE=nftables"];
   systemd.network.wait-online.enable = false;
   boot.initrd.systemd.network.wait-online.enable = false;

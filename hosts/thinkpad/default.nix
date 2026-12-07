@@ -11,8 +11,8 @@
   networking.hostName = "thinkpad";
 
   home-manager.users.${user}.home.packages = with pkgs; [
-    libreoffice # opensorce office
-    gimp
+    libreoffice # open source office
+    gimp # image editor
   ];
 
   # intel iris xe

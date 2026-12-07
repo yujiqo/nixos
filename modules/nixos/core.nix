@@ -15,7 +15,7 @@
     libglvnd
   ];
 
-  environment.systemPackages = [pkgs.busybox];
+  environment.systemPackages = [pkgs.busybox]; # for vi
 
   environment.variables.SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
 
