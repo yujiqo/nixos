@@ -15,6 +15,7 @@
     uv # python package manager
     postgresql # sql db
     dotnet-sdk # c# tools
+    docker # containers
 
     # --- lsp servers, formatters, linters (for neovim) ---
     efm-langserver # formatter and linter thing for neovim
