@@ -28,7 +28,7 @@ one user (`yujiqo`). stable `nixos-26.05` everywhere, `nixpkgs-unstable` only wh
 | Host       | OS         | Arch             | Hardware                                                                               | Dir                                 |
 | ---------- | ---------- | ---------------- | -------------------------------------------------------------------------------------- | ----------------------------------- |
 | `thinkpad` | NixOS      | `x86_64-linux`   | Intel iGPU (`intel-media-driver`, `vpl-gpu-rt`), battery charge limit `85,90`          | [`hosts/thinkpad/`](hosts/thinkpad) |
-| `tuf`      | NixOS      | `x86_64-linux`   | Intel + NVIDIA (PRIME offload, open driver, `PCI:0:2:0` / `PCI:1:0:0`)                 | [`hosts/tuf/`](hosts/tuf)           |
+| `tuf`      | NixOS      | `x86_64-linux`   | Intel iGPU + NVIDIA (PRIME offload, open driver, `PCI:0:2:0` / `PCI:1:0:0`)            | [`hosts/tuf/`](hosts/tuf)           |
 | `macbook`  | nix-darwin | `aarch64-darwin` | Apple Silicon. GUI apps are Homebrew casks, theme comes from the wallpaper via matugen | [`hosts/macbook/`](hosts/macbook)   |
 
 shared across hosts
@@ -37,7 +37,9 @@ shared across hosts
 - shell: fish + starship, kitty, tmux, neovim. also from yurice (the mac gets this part only)
 - network: tailscale, ssh with keys only, nftables firewall
 - nix: flakes, weekly gc of anything older than 7 days
-- locale: `Asia/Almaty`, `en_US.UTF-8`, `us,ru` layout with caps ↔ escape and win+space to switch
+- ai agents: claude-code, codex, opencode, with their configs and skills in one module (`common/ai.nix`)
+- locale: `en_US.UTF-8`, `us,ru` layout with caps ↔ escape and right ctrl to switch.
+  time zone is managed by yurice on linux, `Asia/Almaty` on the mac
 
 ---
 
@@ -47,24 +49,20 @@ shared across hosts
 
 ```text
 .
-├── flake.nix                     # inputs (incl. yurice), hosts, exported modules, overlays, formatter
+├── flake.nix                     # inputs (incl. yurice), the user name, hosts, formatter
 ├── hosts/
-│   ├── thinkpad/
-│   │   ├── nixos/                # configuration.nix, hardware-configuration.nix, modules/{hardware,network,users}
-│   │   └── home-manager/         # home.nix + modules/ (host-specific packages)
+│   ├── thinkpad/                 # default.nix (only what's unique to it) + hardware-configuration.nix
 │   ├── tuf/                      # same shape as thinkpad
-│   └── macbook/
-│       ├── darwin/               # configuration.nix for nix-darwin
-│       └── home-manager/         # home.nix for /Users/yujiqo
+│   └── macbook/                  # default.nix (hostname + platform)
 ├── modules/
-│   ├── nixos/                    # system modules for every NixOS host
-│   ├── darwin/                   # system modules for the mac
+│   ├── shared/                   # nix settings, unfree, `pkgs.unstable` overlay (nixos + darwin)
+│   ├── nixos/                    # system modules for every NixOS host, incl. home-manager wiring
+│   ├── darwin/                   # system modules for the mac, incl. home-manager wiring
 │   └── home-manager/
+│       ├── default.nix           # home root for every host: stateVersion, yurice, `dotfile` helper
 │       ├── common/               # every host
 │       ├── linux/                # linux hosts
 │       └── darwin/               # the mac
-├── overlays/                     # additions · modifications · unstable-packages
-├── pkgs/                         # custom packages (empty, waiting for a reason)
 ├── yurice/                       # separate repo: the rice!!! (live checkout of the flake input)
 └── dotfiles/                     # separate repo: personal plain-text configs!!!
 ```
@@ -78,26 +76,33 @@ shared across hosts
 >
 > the yurice home module installs the packages and links the configs. `programs.yurice.configDir` points it at
 > the local checkout, so the links go through `mkOutOfStoreSymlink` and you can edit the rice live without a rebuild.
-> `symlinks.nix` does the same for dotfiles, plus `~/.config/yurice/custom` → `yurice/config/custom/`
+> dotfiles are linked the same way with the `dotfile` helper (`dotfile "git"` → `dotfiles/config/git`), each one
+> in the module that owns the program. `linux/desktop.nix` also links `~/.config/yurice/custom` → `yurice/config/custom/`
 > (gitignored in yurice, personal overrides like the `nixos-switch` fish abbrs live there).
 
 ### how the rice is wired
 
 ```nix
-# hosts/<linux host>/nixos/configuration.nix
+# modules/nixos/desktop.nix
 programs.yurice = {
   enable = true;                    # niri, portals, fonts, pipewire, bluetooth, networkmanager, ...
   greeter.enable = true;            # quickshell greeter on greetd
-  greeter.niriExtraConfig = ''...''; # output scaling for the greeter
+  greeter.quickshellPackage = pkgs.unstable.quickshell;
 };
+# hosts/<linux host>/default.nix
+programs.yurice.greeter.niriExtraConfig = ''...''; # output scaling for the greeter
 
-# hosts/<host>/home-manager/home.nix
+# modules/home-manager/default.nix (every host)
 programs.yurice = {
-  desktop.enable = true;            # linux only
   terminal.enable = true;
-  configDir = "${config.home.homeDirectory}/.nixos/yurice/config";
+  configDir = "${repo}/yurice/config";
 };
+# modules/home-manager/linux/desktop.nix
+programs.yurice.desktop.enable = true;
 ```
+
+home-manager runs as a nixos/nix-darwin module, so the system switch applies the home config too.
+there is no separate `home-manager switch`.
 
 the system-level services (pipewire, upower, bluetooth, ...) are `mkDefault`, so a host can override them.
 neovim language servers are not part of the rice, they're in `modules/home-manager/common/neovim.nix`.
@@ -171,18 +176,16 @@ once it works, push yurice and run `nix flake update yurice` so the lock points 
 
 1. copy an existing host: `cp -r hosts/thinkpad hosts/<name>`
 2. regenerate the hardware config on the machine:
-   `nixos-generate-config --show-hardware-config > hosts/<name>/nixos/hardware-configuration.nix`
-3. set `networking.hostName` in `hosts/<name>/nixos/modules/network.nix`, then adjust `hardware.nix`
-4. register it in `flake.nix`:
+   `nixos-generate-config --show-hardware-config > hosts/<name>/hardware-configuration.nix`
+3. in `hosts/<name>/default.nix` set `networking.hostName` and keep only what's unique to that machine
+   (gpu, displays, host-only packages). everything shared already comes from `modules/nixos`
+4. add `"<name>"` to the host list in `flake.nix`:
 
    ```nix
-   nixosConfigurations.<name> = nixpkgs.lib.nixosSystem {
-     specialArgs = {inherit inputs;};
-     modules = [./hosts/<name>/nixos/configuration.nix];
-   };
+   nixosConfigurations = nixpkgs.lib.genAttrs ["thinkpad" "tuf" "<name>"] (host: ...);
    ```
 
-5. `sudo nixos-rebuild switch --flake .#<name>`
+5. `git add hosts/<name>` (flakes only see tracked files), then `sudo nixos-rebuild switch --flake .#<name>`
 
 </details>
 
@@ -190,11 +193,15 @@ once it works, push yurice and run `nix flake update yurice` so the lock points 
 
 ## Conventions
 
-- every `default.nix` is just an attrset of paths, and entry points import it with `lib.attrValues`.
-- each `home.nix` imports its own `modules/`, then `homeModules.common`, then its platform set (`linux` or `darwin`).
+- every `default.nix` in `modules/` is a module whose `imports` list (sorted alphabetically) pulls in its folder.
+  hosts import `../../modules/nixos` or `../../modules/darwin`, and those attach home-manager with
+  `modules/home-manager` + the matching platform folder.
+- a host dir holds only what's unique to that machine. if two hosts share a setting, it goes in `modules/`.
 - platform code lives in its platform dir, not behind `mkIf`. if something only exists on one OS, it goes in that OS's folder.
-- program configs stay in their own formats in yurice/dotfiles, even when home-manager has options for them. nix only installs packages and creates symlinks.
-- stable is the default. anything newer is pulled explicitly with `pkgs.unstable.*` (claude-code, opencode, firefoxpwa, tetro-tui).
+  anything both OSes share at the system level goes in `modules/shared/`.
+- the user name is set once (`specialArgs.user` in `flake.nix`), never hardcoded in modules.
+- program configs stay in their own formats in yurice/dotfiles, even when home-manager has options for them. nix only installs packages and creates symlinks (`dotfile "<path>"`).
+- stable is the default. anything newer is pulled explicitly with `pkgs.unstable.*` (claude-code, codex, opencode, quickshell, firefoxpwa, ytmdesktop, tetro-tui).
 - each entry in a package list gets a short trailing `# why it's here`.
 - `hardware-configuration.nix` is machine-generated, so don't edit it by hand.
 - format before committing. `nix fmt .` (alejandra).
