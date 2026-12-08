@@ -19,6 +19,7 @@
     kitty # terminal emulator
     bitwarden-desktop # cross-platform password manager
     localsend # crossplatform air drop
+    ncalayer # digital signature for kazakhstan
 
     # --- games ---
     steam # games
