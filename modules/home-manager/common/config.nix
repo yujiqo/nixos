@@ -23,7 +23,8 @@ in {
   home.file =
     {
       ".claude/settings.json" = dotfile "claude/settings.json";
-      ".codex/AGENTS.md" = dotfile "codex/AGENTS.md";
+      ".claude/CLAUDE.md" = dotfile "agents/AGENTS.md";
+      ".codex/AGENTS.md" = dotfile "agents/AGENTS.md";
       ".codex/rules/default.rules" = dotfile "codex/rules/default.rules";
     }
     // skillFiles ".claude/skills"
