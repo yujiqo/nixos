@@ -10,10 +10,13 @@
 
   networking.hostName = "thinkpad";
 
-  home-manager.users.${user}.home.packages = with pkgs; [
-    libreoffice # open source office
-    gimp # image editor
-  ];
+  home-manager.users.${user} = {
+    home.packages = with pkgs; [
+      libreoffice # open source office
+      gimp # image editor
+    ];
+    programs.yurice.desktop.libreofficePackage = pkgs.libreoffice;
+  };
 
   # intel iris xe
   services.xserver.videoDrivers = ["modesetting"];
