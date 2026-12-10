@@ -20,6 +20,7 @@
     bitwarden-desktop # cross-platform password manager
     localsend # crossplatform air drop
     ncalayer # digital signature for kazakhstan
+    oci-cli # oracle cloud cli
 
     # --- games ---
     steam # games
