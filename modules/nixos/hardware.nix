@@ -42,6 +42,9 @@
       };
     };
 
+    # sleep on lid close right away, even just after a resume (default holdoff is 30s)
+    logind.settings.Login.HoldoffTimeoutSec = 0;
+
     thermald.enable = true;
     upower.enable = true;
     power-profiles-daemon.enable = true;
