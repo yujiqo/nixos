@@ -3,6 +3,7 @@
     # --- cli ---
     duf # storage checker
     autossh # run ssh tunnels
+    zip # zip zip files
     unzip # unzip zip files
     jq # parse json
     dua # disk usage analyzer
