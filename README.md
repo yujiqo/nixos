@@ -203,7 +203,7 @@ once it works, push yurice and run `nix flake update yurice` so the lock points 
   anything both OSes share at the system level goes in `modules/shared/`.
 - the user name is set once (`specialArgs.user` in `flake.nix`), never hardcoded in modules.
 - program configs stay in their own formats in yurice/dotfiles, even when home-manager has options for them. nix only installs packages and creates symlinks (`dotfile "<path>"`).
-- stable is the default. anything newer is pulled explicitly with `pkgs.unstable.*` (claude-code, codex, opencode, quickshell, firefoxpwa, ytmdesktop, tetro-tui).
+- stable is the default. anything newer is pulled explicitly with `pkgs.unstable.*` (claude-code, codex, opencode, quickshell, firefoxpwa, ytmdesktop, tetro-tui, llama-cpp).
 - every home-manager folder (`common`, `linux`, `darwin`) installs packages from one `packages.nix`, grouped by `# --- category ---` comments.
   `config.nix` holds how those programs are configured. self-contained features (theme, pwa, desktop, automount) keep their own file.
 - each entry in a package list gets a short trailing `# why it's here`.

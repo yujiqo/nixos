@@ -21,6 +21,7 @@
     localsend # crossplatform air drop
     ncalayer # digital signature for kazakhstan
     oci-cli # oracle cloud cli
+    unstable.llama-cpp # local llms
 
     # --- games ---
     steam # games
