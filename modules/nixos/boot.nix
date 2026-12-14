@@ -3,7 +3,6 @@
 
   boot = {
     initrd = {
-      verbose = false;
       compressor = "zstd";
     };
 

@@ -29,7 +29,7 @@ The `yurice` input is pinned in `flake.lock` to a pushed commit. To try local yu
 - A host dir holds only what's unique to that machine. If two hosts share a setting, it goes in `modules/`.
 - Platform code lives in its platform dir, not behind `mkIf` or `isDarwin` checks. System settings both OSes share go in `modules/shared/`.
 - The user name comes from the `user` special arg. Never hardcode `yujiqo` or `/home/yujiqo` in modules. In home-manager use `config.home.homeDirectory`.
-- Stable `nixos-26.05` is the default. Anything newer is pulled explicitly with `pkgs.unstable.<name>`. Don't add a new nixpkgs input for that.
+- Stable `nixos-26.11` is the default. Anything newer is pulled explicitly with `pkgs.unstable.<name>`. Don't add a new nixpkgs input for that.
 - New inputs follow `nixpkgs` (`inputs.nixpkgs.follows = "nixpkgs"`) when they take one. Inputs that are only files use `flake = false`.
 - Each home-manager folder installs packages from one `packages.nix`, grouped under `# --- category ---` comments. Every entry gets a short trailing `# why it's here`. `config.nix` holds how those programs are configured. Self-contained features (pwa, desktop, automount) get their own file.
 - Prefer a NixOS or home-manager option over `home.packages` when one exists and it does more than install the package (a service, a udev rule, a wrapper).

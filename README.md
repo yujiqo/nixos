@@ -6,10 +6,10 @@
 
 _after some thinking... i have decided to stop thinking._
 
-[![NixOS 26.05](https://img.shields.io/badge/NixOS-26.05-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://nixos.org)
+[![NixOS 26.11](https://img.shields.io/badge/NixOS-26.11-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://nixos.org)
 [![nixpkgs unstable](https://img.shields.io/badge/nixpkgs-unstable-7EBAE4?style=for-the-badge&logo=nixos&logoColor=white)](https://github.com/NixOS/nixpkgs/tree/nixos-unstable)
-[![home-manager](https://img.shields.io/badge/home--manager-26.05-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://github.com/nix-community/home-manager)
-[![nix-darwin](https://img.shields.io/badge/nix--darwin-26.05-7EBAE4?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/nix-darwin/nix-darwin)
+[![home-manager](https://img.shields.io/badge/home--manager-26.11-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://github.com/nix-community/home-manager)
+[![nix-darwin](https://img.shields.io/badge/nix--darwin-26.11-7EBAE4?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/nix-darwin/nix-darwin)
 
 ![flakes](https://img.shields.io/badge/flakes-enabled-1e1e2e?style=flat-square&logoColor=7EBAE4)
 ![formatter](https://img.shields.io/badge/fmt-alejandra-1e1e2e?style=flat-square)
@@ -19,7 +19,7 @@ _after some thinking... i have decided to stop thinking._
 </div>
 
 my nixos + nix-darwin config as one flake. three machines, two operating systems,
-one user (`yujiqo`). stable `nixos-26.05` everywhere, `nixpkgs-unstable` only where i need it.
+one user (`yujiqo`). stable `nixos-26.11` everywhere, `nixpkgs-unstable` only where i need it.
 
 ---
 
@@ -35,7 +35,7 @@ shared across hosts
 
 - desktop (linux): niri + quickshell, greetd, adw-gtk3, gnome/gtk portals. all from the yurice flake modules
 - shell: fish + starship, kitty, tmux, neovim. also from yurice (the mac gets this part only)
-- network: tailscale, ssh with keys only, nftables firewall
+- network: tailscale, amnezia-vpn client (linux), ssh with keys only, nftables firewall
 - nix: flakes, weekly gc of anything older than 7 days
 - ai agents: claude-code, codex, opencode, with their configs and skills (`common/config.nix`)
 - locale: `en_US.UTF-8`, `us,ru` layout with caps ↔ escape and right ctrl to switch.
