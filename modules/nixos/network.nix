@@ -33,6 +33,8 @@
     PasswordAuthentication = false;
   };
 
+  programs.amnezia-vpn.enable = true;
+
   services.tailscale.openFirewall = true;
   # nftables is on, tailscale would pick iptables otherwise
   systemd.services.tailscaled.serviceConfig.Environment = ["TS_DEBUG_FIREWALL_MODE=nftables"];
