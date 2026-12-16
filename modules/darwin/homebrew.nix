@@ -27,11 +27,27 @@
       "karabiner-elements"
       "keka"
       "blender"
-      "audacity"
       "gimp"
       "mos"
       "quicklook-video"
       "bitwarden"
+      "discord"
+      "steam"
+      "vscodium"
+      "modrinth"
+      "mole-app"
+      "logi-options+"
+      "claude"
+      "zotero"
+      "microsoft-word"
+      "microsoft-excel"
+      "microsoft-powerpoint"
     ];
+
+    masApps = {
+      "WhatsApp" = 310633997;
+      "Telegram" = 747648890;
+      "uBlock Origin Lite" = 6745342698;
+    };
   };
 }
