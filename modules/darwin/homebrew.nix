@@ -39,9 +39,6 @@
       "logi-options+"
       "claude"
       "zotero"
-      "microsoft-word"
-      "microsoft-excel"
-      "microsoft-powerpoint"
     ];
 
     masApps = {
