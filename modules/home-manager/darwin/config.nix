@@ -10,6 +10,10 @@
     env XDG_CONFIG_HOME=${config.xdg.configHome}
   '';
 
+  # --- terminal ---
+  # login(1) skips the "last login" line when this file exists
+  home.file.".hushlogin".text = "";
+
   # --- karabiner (homebrew cask) ---
   xdg.configFile."karabiner/karabiner.json" = dotfile "karabiner/karabiner.json";
 
