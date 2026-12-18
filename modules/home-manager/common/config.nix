@@ -7,8 +7,7 @@
   skills = {
     deslop = "${inputs.skills-cursor}/cursor-team-kit/skills/deslop";
     thermo-nuclear-code-quality-review = "${inputs.skills-cursor}/cursor-team-kit/skills/thermo-nuclear-code-quality-review";
-    grill-me = "${inputs.skills-mattpocock}/skills/productivity/grill-me";
-    grilling = "${inputs.skills-mattpocock}/skills/productivity/grilling";
+    lplan = "${inputs.skills-lucasmeijer}/skills/lplan";
   };
 
   skillFiles = dir:

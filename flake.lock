@@ -81,7 +81,7 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "skills-cursor": "skills-cursor",
-        "skills-mattpocock": "skills-mattpocock",
+        "skills-lucasmeijer": "skills-lucasmeijer",
         "yurice": "yurice"
       }
     },
@@ -101,19 +101,19 @@
         "type": "github"
       }
     },
-    "skills-mattpocock": {
+    "skills-lucasmeijer": {
       "flake": false,
       "locked": {
-        "lastModified": 1797152205,
-        "narHash": "sha256-XdcE8AtB1Dfo+TeKo3cHxEHLbrZ8tkifE7/4ZStBIWo=",
-        "owner": "mattpocock",
-        "repo": "skills",
-        "rev": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+        "lastModified": 1795006195,
+        "narHash": "sha256-NQ19IoRsLZmDx9nFNIt78KwcVUlS3Sj3zUjER+DfnkQ=",
+        "owner": "lucasmeijer",
+        "repo": "lucas-skills",
+        "rev": "fef030e782c9acc4304d5bbbf185610fb03f0bd9",
         "type": "github"
       },
       "original": {
-        "owner": "mattpocock",
-        "repo": "skills",
+        "owner": "lucasmeijer",
+        "repo": "lucas-skills",
         "type": "github"
       }
     },

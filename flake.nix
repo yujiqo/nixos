@@ -18,8 +18,8 @@
       url = "github:cursor/plugins";
       flake = false;
     };
-    skills-mattpocock = {
-      url = "github:mattpocock/skills";
+    skills-lucasmeijer = {
+      url = "github:lucasmeijer/lucas-skills";
       flake = false;
     };
   };
