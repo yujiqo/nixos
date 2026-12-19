@@ -5,7 +5,7 @@
 
     # --- chat ---
     telegram-desktop # messanger
-    discord # chatting app from my little pony
+    unstable.discord # chatting app from my little pony
     whatsapp-electron # the worst chatting app
 
     # --- media ---
