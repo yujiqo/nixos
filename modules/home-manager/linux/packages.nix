@@ -9,7 +9,6 @@
     whatsapp-electron # the worst chatting app
 
     # --- media ---
-    unstable.ytmdesktop # youtube music client
     obs-studio # screen recordings and streaming app
     qview # minimalist image viewer
     celluloid # minimalist video viewer
