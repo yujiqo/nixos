@@ -9,6 +9,7 @@
     whatsapp-electron # the worst chatting app
 
     # --- media ---
+    krita # og, open source, free drawing software
     obs-studio # screen recordings and streaming app
     qview # minimalist image viewer
     celluloid # minimalist video viewer
