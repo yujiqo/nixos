@@ -25,6 +25,7 @@
       "google-chrome"
       "karabiner-elements"
       "keka"
+      "krita"
       "blender"
       "gimp"
       "mos"
