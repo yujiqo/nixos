@@ -78,7 +78,7 @@ shared across hosts
 > the local checkout, so the links go through `mkOutOfStoreSymlink` and you can edit the rice live without a rebuild.
 > dotfiles are linked the same way with the `dotfile` helper (`dotfile "git"` → `dotfiles/config/git`), each one
 > in the module that owns the program. with a live `configDir`, yurice also links `~/.config/yurice/custom` → `yurice/config/custom/`
-> (gitignored in yurice, personal overrides like the `nixos-switch` fish abbrs live there).
+> (gitignored in yurice, for personal overrides).
 
 ### how the rice is wired
 
@@ -111,8 +111,8 @@ neovim language servers are not part of the rice, they're in `modules/home-manag
 <details>
 <summary><b>useful abbrs for the custom fish config</b></summary>
 
-the rice's `config.fish` sources `~/.config/yurice/custom/fish/config.fish` if it exists. it's untracked,
-so after a fresh clone recreate it at `yurice/config/custom/fish/config.fish`:
+the rice's `config.fish` sources `~/.config/yurice/custom/fish/config.fish` if it exists. it's linked from
+`dotfiles/config/yurice/fish/config.fish`:
 
 ```fish
 if status is-interactive
@@ -122,6 +122,14 @@ end
 ```
 
 </details>
+
+### drawing tablet
+
+the kamvas needs three things that only work together:
+
+- `modules/nixos/hardware.nix` patches opentabletdriver, so its virtual tablet is always 1920x1080 and doesn't depend on the monitors
+- `dotfiles/config/yurice/niri/config.kdl` maps the pen to the kamvas by monitor name. niri also rotates it with the screen
+- `dotfiles/config/OpenTabletDriver/settings.json` has the buttons, and the display area `1920x1080` at `960, 540` with rotation `0`. don't change the area or the rotation in the app
 
 ---
 
@@ -137,6 +145,9 @@ git clone git@github.com:yujiqo/yurice.git   ~/.nixos/yurice
 git clone git@github.com:yujiqo/dotfiles.git ~/.nixos/dotfiles
 cd ~/.nixos
 ```
+
+if `~/.config/OpenTabletDriver` or `~/.config/btop` already exists as a real folder, move it away before the first switch.
+home-manager can't replace a folder with a link.
 
 ### rebuild
 

@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   inputs,
   dotfile,
@@ -16,11 +17,16 @@ in {
   # --- git ---
   xdg.configFile."git" = dotfile "git";
 
+  # --- terminal ---
+  xdg.configFile."btop" = dotfile "btop";
+
   # --- ai agents (claude-code, codex, opencode) ---
   xdg.configFile."opencode" = dotfile "opencode";
 
   home.file =
     {
+      # personal fish abbrs
+      "${config.programs.yurice.configDir}/custom/fish/config.fish" = dotfile "yurice/fish/config.fish";
       ".claude/settings.json" = dotfile "claude/settings.json";
       ".claude/CLAUDE.md" = dotfile "agents/AGENTS.md";
       ".codex/AGENTS.md" = dotfile "agents/AGENTS.md";
