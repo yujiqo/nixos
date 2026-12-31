@@ -3,7 +3,6 @@
     ../shared
     ./boot.nix
     ./core.nix
-    ./desktop.nix
     ./hardware.nix
     ./home-manager.nix
     ./localization.nix

@@ -1,9 +1,5 @@
 {user, ...}: {
-  users.users.${user}.extraGroups = ["libvirtd" "docker"];
+  users.users.${user}.extraGroups = ["docker"];
 
   virtualisation.docker.enable = true;
-  virtualisation.libvirtd.enable = true;
-  virtualisation.spiceUSBRedirection.enable = true;
-  programs.virt-manager.enable = true;
-  networking.firewall.trustedInterfaces = ["virbr0"];
 }

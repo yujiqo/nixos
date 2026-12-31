@@ -2,23 +2,26 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos
+    ../../modules/nixos/server
   ];
 
   networking.hostName = "tuf";
 
-  # nvidia dgpu, rendered via prime offload from the intel igpu
+  # loads the nvidia driver, there is no x server here
   services.xserver.videoDrivers = ["nvidia"];
   hardware.nvidia = {
     open = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
-
-    modesetting.enable = true;
-
-    prime = {
-      offload.enable = true;
-
-      intelBusId = "PCI:0:2:0";
-      nvidiaBusId = "PCI:1:0:0";
-    };
   };
+
+  # docker run --device nvidia.com/gpu=all
+  hardware.nvidia-container-toolkit.enable = true;
+
+  # libcuda for python wheels from uv
+  programs.nix-ld.libraries = [config.hardware.nvidia.package];
+
+  # stop charging at 60%, so it runs from the charger and the battery only covers power cuts
+  services.udev.extraRules = ''
+    ACTION=="add|change", SUBSYSTEM=="power_supply", KERNEL=="BAT*", ATTR{charge_control_end_threshold}!="60", ATTR{charge_control_end_threshold}="60"
+  '';
 }

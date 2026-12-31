@@ -11,8 +11,8 @@ One flake that builds three machines for one user: `thinkpad` and `tuf` (NixOS, 
 - `flake.nix`: inputs, the user name (`specialArgs.user`), the host list and the formatter (alejandra).
 - `hosts/<name>/`: `default.nix` with only what's unique to that machine, plus `hardware-configuration.nix` on NixOS hosts.
 - `modules/shared/`: system modules for both OSes (nix settings and gc, the `pkgs.unstable` overlay, home-manager wiring, ssh and tailscale).
-- `modules/nixos/` and `modules/darwin/`: system modules for each OS.
-- `modules/home-manager/`: `default.nix` is the home root for every host (stateVersion, yurice, the `dotfile` helper). `common/` is every host, `linux/` and `darwin/` are per platform.
+- `modules/nixos/` and `modules/darwin/`: system modules for each OS. `modules/nixos/desktop/` and `modules/nixos/server/` are roles, and each NixOS host imports one of them next to `modules/nixos`. `thinkpad` is a desktop, `tuf` is a headless server.
+- `modules/home-manager/`: `default.nix` is the home root for every host (stateVersion, yurice, the `dotfile` helper). `common/` is every host, `linux/` is linux desktops (attached by `modules/nixos/desktop/`), `darwin/` is the mac.
 - `yurice/` and `dotfiles/`: separate git repos, gitignored here. See below.
 
 ## Separate repos inside this one

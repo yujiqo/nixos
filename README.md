@@ -28,18 +28,18 @@ one user (`yujiqo`). stable `nixos-26.11` everywhere, `nixpkgs-unstable` only wh
 | Host       | OS         | Arch             | Hardware                                                                               | Dir                                 |
 | ---------- | ---------- | ---------------- | -------------------------------------------------------------------------------------- | ----------------------------------- |
 | `thinkpad` | NixOS      | `x86_64-linux`   | Intel iGPU (`intel-media-driver`, `vpl-gpu-rt`), battery charge limit `85,90`          | [`hosts/thinkpad/`](hosts/thinkpad) |
-| `tuf`      | NixOS      | `x86_64-linux`   | Intel iGPU + NVIDIA (PRIME offload, open driver, `PCI:0:2:0` / `PCI:1:0:0`)            | [`hosts/tuf/`](hosts/tuf)           |
+| `tuf`      | NixOS      | `x86_64-linux`   | headless, NVIDIA for compute (open driver, docker), battery charge limit `60`          | [`hosts/tuf/`](hosts/tuf)           |
 | `macbook`  | nix-darwin | `aarch64-darwin` | Apple Silicon. GUI apps are Homebrew casks, theme comes from the wallpaper via matugen | [`hosts/macbook/`](hosts/macbook)   |
 
 shared across hosts
 
-- desktop (linux): niri + quickshell, greetd, adw-gtk3, gnome/gtk portals. all from the yurice flake modules
-- shell: fish + starship, kitty, tmux, neovim. also from yurice (the mac gets this part only)
-- network: tailscale, amnezia-vpn client (linux), ssh with keys only, nftables firewall
+- desktop (`thinkpad`): niri + quickshell, greetd, adw-gtk3, gnome/gtk portals. all from the yurice flake modules
+- shell: fish + starship, kitty, tmux, neovim. also from yurice (`tuf` and the mac get this part only)
+- network: tailscale, amnezia-vpn client (`thinkpad`), ssh with keys only, nftables firewall
 - nix: flakes, weekly gc of anything older than 7 days
 - ai agents: claude-code, codex, opencode, with their configs and skills (`common/config.nix`)
 - locale: `en_US.UTF-8`, `us,ru` layout with caps ↔ escape and right ctrl to switch.
-  time zone is managed by yurice on linux, `Asia/Almaty` on the mac
+  time zone is managed by yurice on `thinkpad`, `Asia/Almaty` on `tuf` and the mac
 
 ---
 
@@ -52,16 +52,18 @@ shared across hosts
 ├── flake.nix                     # inputs (incl. yurice), the user name, hosts, formatter
 ├── hosts/
 │   ├── thinkpad/                 # default.nix (only what's unique to it) + hardware-configuration.nix
-│   ├── tuf/                      # same shape as thinkpad
+│   ├── tuf/                      # same shape as thinkpad, plus the gpu and the battery limit
 │   └── macbook/                  # default.nix (hostname + platform)
 ├── modules/
 │   ├── shared/                   # nixos + darwin: nix settings + gc, `pkgs.unstable` overlay, home-manager wiring, ssh + tailscale
-│   ├── nixos/                    # system modules for every NixOS host (intel igpu, eDP-1 greeter scale, ...)
+│   ├── nixos/                    # system modules for every NixOS host (intel igpu, network, docker, ...)
+│   │   ├── desktop/              # yurice, greeter, bluetooth, tablet, libvirt. also attaches home-manager/linux
+│   │   └── server/               # always-on settings, minecraft
 │   ├── darwin/                   # system modules for the mac
 │   └── home-manager/
 │       ├── default.nix           # home root for every host: stateVersion, yurice, `dotfile` helper
 │       ├── common/               # every host
-│       ├── linux/                # linux hosts
+│       ├── linux/                # linux desktops
 │       └── darwin/               # the mac
 ├── yurice/                       # separate repo: the rice!!! (live checkout of the flake input)
 └── dotfiles/                     # separate repo: personal plain-text configs!!!
@@ -83,12 +85,12 @@ shared across hosts
 ### how the rice is wired
 
 ```nix
-# modules/nixos/desktop.nix
+# modules/nixos/desktop/yurice.nix
 programs.yurice = {
   enable = true;                    # niri, portals, fonts, pipewire, bluetooth, networkmanager, ...
   greeter.enable = true;            # quickshell greeter on greetd
   greeter.quickshellPackage = pkgs.unstable.quickshell;
-  greeter.niriExtraConfig = ''...'';     # output scaling for the greeter (eDP-1 on every host)
+  greeter.niriExtraConfig = ''...'';     # output scaling for the greeter (eDP-1)
 };
 
 # modules/home-manager/default.nix (every host)
@@ -123,11 +125,43 @@ end
 
 </details>
 
+### the server
+
+`tuf` has no desktop, only the terminal part of yurice. it sits somewhere plugged in and i use it over ssh.
+
+`modules/nixos/server/always-on.nix` ignores the lid, turns sleep off and reboots after a kernel panic. a frozen kernel or a stuck
+shutdown gets reset by the hardware watchdog. the battery stops charging at 60%, so it only covers power cuts.
+
+tailscale runs on every host. each machine needs one login, which survives reboots:
+
+```sh
+sudo tailscale up   # open the link it prints
+ssh tuf             # from any machine in the tailnet
+```
+
+disable key expiry for `tuf` in the [admin console](https://login.tailscale.com/admin/machines), or it drops off the tailnet when the key expires.
+a new machine also needs its ssh key in `modules/nixos/users.nix`.
+
+minecraft listens on `tuf:25565`. the world and `server.properties` are in `/var/lib/minecraft`:
+
+```sh
+journalctl -fu minecraft-server                              # logs
+echo "op <name>" | sudo tee /run/minecraft-server.stdin      # server console
+sudo systemctl stop minecraft-server                         # free 3gb of ram before training
+```
+
+for the gpu, use `uv` (pytorch wheels find cuda through nix-ld) or docker:
+
+```sh
+nvidia-smi
+docker run --rm --device nvidia.com/gpu=all ubuntu nvidia-smi
+```
+
 ### drawing tablet
 
 the kamvas needs three things that only work together:
 
-- `modules/nixos/hardware.nix` patches opentabletdriver, so its virtual tablet is always 1920x1080 and doesn't depend on the monitors
+- `modules/nixos/desktop/hardware.nix` patches opentabletdriver, so its virtual tablet is always 1920x1080 and doesn't depend on the monitors
 - `dotfiles/config/yurice/niri/config.kdl` maps the pen to the kamvas by monitor name. niri also rotates it with the screen
 - `dotfiles/config/OpenTabletDriver/settings.json` has the buttons, and the display area `1920x1080` at `960, 540` with rotation `0`. don't change the area or the rotation in the app
 
@@ -190,7 +224,8 @@ once it works, push yurice and run `nix flake update yurice` so the lock points 
 2. regenerate the hardware config on the machine:
    `nixos-generate-config --show-hardware-config > hosts/<name>/hardware-configuration.nix`
 3. in `hosts/<name>/default.nix` set `networking.hostName` and keep only what's unique to that machine
-   (gpu, displays, host-only packages). everything shared already comes from `modules/nixos`.
+   (gpu, displays, host-only packages). everything shared already comes from `modules/nixos`,
+   and `modules/nixos/desktop` or `modules/nixos/server` adds the role.
    it assumes an intel igpu and a built-in panel on `eDP-1`, so override those in the host if yours differ
 4. add `"<name>"` to the host list in `flake.nix`:
 
@@ -207,7 +242,7 @@ once it works, push yurice and run `nix flake update yurice` so the lock points 
 ## Conventions
 
 - every `default.nix` in `modules/` is a module whose `imports` list (sorted alphabetically) pulls in its folder.
-  hosts import `../../modules/nixos` or `../../modules/darwin`, and those attach home-manager with
+  hosts import `../../modules/nixos` (plus `desktop` or `server` from it) or `../../modules/darwin`, and those attach home-manager with
   `modules/home-manager` + the matching platform folder.
 - a host dir holds only what's unique to that machine. if two hosts share a setting, it goes in `modules/`.
 - platform code lives in its platform dir, not behind `mkIf`. if something only exists on one OS, it goes in that OS's folder.
