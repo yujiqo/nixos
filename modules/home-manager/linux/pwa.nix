@@ -12,6 +12,34 @@
           desktopEntry.icon = ./pwa-icons/icloud.png;
           desktopEntry.categories = ["Network" "Office"];
         };
+        "01MB5Y25ZHKETKGE130FDY7FNY" = {
+          name = "iCloud Photos";
+          url = "https://www.icloud.com/photos";
+          manifestUrl = "https://www.icloud.com/photos";
+          desktopEntry.icon = ./pwa-icons/icloud-photos.png;
+          desktopEntry.categories = ["Network" "Office"];
+        };
+        "01MB5Y25ZHRK4HCN7SBYCCWJVD" = {
+          name = "iCloud Notes";
+          url = "https://www.icloud.com/notes";
+          manifestUrl = "https://www.icloud.com/notes";
+          desktopEntry.icon = ./pwa-icons/icloud-notes.png;
+          desktopEntry.categories = ["Network" "Office"];
+        };
+        "01MB5Y25ZHPKSQN0Z0J1HH46V5" = {
+          name = "iCloud Reminders";
+          url = "https://www.icloud.com/reminders";
+          manifestUrl = "https://www.icloud.com/reminders";
+          desktopEntry.icon = ./pwa-icons/icloud-reminders.png;
+          desktopEntry.categories = ["Network" "Office"];
+        };
+        "01MB5Y25ZHHJKZDPD78SFAD8BA" = {
+          name = "iCloud Drive";
+          url = "https://www.icloud.com/iclouddrive";
+          manifestUrl = "https://www.icloud.com/iclouddrive";
+          desktopEntry.icon = ./pwa-icons/icloud-drive.png;
+          desktopEntry.categories = ["Network" "Office"];
+        };
         "01K9YEHHRFGE0Y1QDFJBP0YKNZ" = {
           name = "Claude";
           url = "https://claude.ai/new";
