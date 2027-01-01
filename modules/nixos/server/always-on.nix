@@ -3,8 +3,8 @@
     # nobody is there to read the screen: reboot after a panic or a failed initrd
     "panic=30"
     "boot.panic_on_fail"
-    # keep the built-in panel off. consoleblank is not enough, the panel comes back on and stays on
-    "video=eDP-1:d"
+    # turn the built-in panel off after a minute
+    "consoleblank=60"
   ];
 
   # the emergency shell needs a keyboard, so boot on to ssh instead
@@ -15,6 +15,9 @@
     RuntimeWatchdogSec = "30s";
     RebootWatchdogSec = "2min";
   };
+
+  # its hardware probe turns the panel back on, and consoleblank never fires again
+  systemd.timers.fwupd-refresh.enable = false;
 
   services.logind.settings.Login.HandleLidSwitch = "ignore";
   systemd.sleep.settings.Sleep = {
