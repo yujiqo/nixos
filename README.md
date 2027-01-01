@@ -132,7 +132,8 @@ end
 `modules/nixos/server/always-on.nix` ignores the lid, turns sleep off and reboots after a kernel panic. a frozen kernel or a stuck
 shutdown gets reset by the hardware watchdog. the battery stops charging at 60%, so it only covers power cuts.
 
-the built-in panel turns off when linux starts. to see the console, connect a monitor over hdmi.
+the built-in panel, keyboard and touchpad turn off when linux starts. to use the console, connect a monitor over hdmi and a usb keyboard.
+the power button and the boot menu still work.
 
 tailscale runs on every host. each machine needs one login, which survives reboots:
 
