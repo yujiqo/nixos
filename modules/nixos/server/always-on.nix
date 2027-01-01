@@ -3,8 +3,8 @@
     # nobody is there to read the screen: reboot after a panic or a failed initrd
     "panic=30"
     "boot.panic_on_fail"
-    # turn the built-in panel off
-    "consoleblank=60"
+    # keep the built-in panel off. consoleblank is not enough, the panel comes back on and stays on
+    "video=eDP-1:d"
   ];
 
   # the emergency shell needs a keyboard, so boot on to ssh instead
